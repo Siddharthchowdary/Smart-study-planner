@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Study Planner</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Welcome Screen -->
+  <div id="welcome-screen" class="welcome-screen">
+    <div class="welcome-content">
+      <img src="logo.jpg" alt="Smart Study Planner Logo" class="welcome-logo">
+      <h1>Welcome to Smart Study Planner</h1>
+      <p>Plan your day, conquer your goals!</p>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div class="container" id="main-app" style="display:none;">
+    <h1>Smart Study Planner</h1>
+
+    <!-- Motivational Quote -->
+    <p class="quote">"Plan your work, work your plan."</p>
+
+    <!-- Task Form -->
+    <form id="task-form" class="task-form">
+      <input type="text" id="task-input" placeholder="Enter a new task" required>
+      <input type="date" id="task-date" required>
+
+      <div class="time-inputs">
+        <div class="time-group">
+          <label for="start-time">Start Time</label>
+          <input type="time" id="start-time" required>
+        </div>
+        <div class="time-group">
+          <label for="end-time">End Time</label>
+          <input type="time" id="end-time" required>
+        </div>
+      </div>
+
+      <select id="priority">
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+      </select>
+
+      <button type="submit">Add Task</button>
+    </form>
+
+    <p id="completion-message"></p>
+
+    <!-- Task List -->
+    <ul id="task-list"></ul>
+  </div>
+
+  <audio id="alert-sound" src="alert.mp3" preload="auto"></audio>
+
+  <script src="script.js"></script>
+  <script>
+    // Service worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js')
+        .then(() => console.log('Service Worker registered'))
+        .catch(err => console.error('Service Worker error:', err));
+    }
+
+    // Welcome screen timeout
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        document.getElementById("welcome-screen").style.display = "none";
+        document.getElementById("main-app").style.display = "block";
+      }, 6000); // 6 seconds
+    });
+  </script>
+</body>
+
+</html>

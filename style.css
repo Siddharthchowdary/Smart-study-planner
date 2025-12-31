@@ -1,0 +1,325 @@
+/* 🌟 Welcome Screen */
+.welcome-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('welcome page img.jpg') no-repeat center center/cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  animation: fadeOut 1s ease-in-out 6s forwards;
+}
+
+.welcome-content {
+  text-align: center;
+  color: rgb(130, 98, 39);
+  animation: fadeIn 2s ease-in-out;
+  background: rgba(224, 213, 195, 0.9);
+  font-family: "Garamond", "Georgia", serif;
+  border-radius: 20px;
+  padding: 15px 25px;
+  max-width: 90%;
+}
+
+.welcome-content img {
+  width: 120px;
+  height: 120px;
+  margin-bottom: 20px;
+}
+
+.welcome-content h1 {
+  font-size: 2.5em;
+  margin-bottom: 10px;
+}
+
+.welcome-content p {
+  font-size: 1.2em;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* 📋 Main App Styles */
+body {
+  font-family: 'Roboto Slab', serif;
+  background: url('study.jpg');
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 50px;
+  margin: 0;
+}
+
+.container {
+  background: rgba(225, 178, 111, 0.9);
+  padding: 0px 40px 20px 40px;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+  width: 600px;
+  max-width: 95%;
+}
+
+h1 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 5px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.quote {
+  text-align: center;
+  font-family: "Garamond", "Georgia", serif;
+  color: #23320c;
+  margin-bottom: 20px;
+  font-size: 0.95em;
+}
+
+.task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.task-form input,
+.task-form select,
+.task-form button {
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1em;
+}
+
+.task-form input,
+.task-form select {
+  background: #f8e1bb;
+}
+
+.task-form button {
+  background: #956c0c;
+  color: rgb(224, 198, 142);
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.task-form button:hover {
+  background: #8c6121;
+}
+
+.time-inputs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.time-group {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.time-group label {
+  font-size: 0.8em;
+  margin-bottom: 2px;
+  color: #333;
+}
+
+#task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.task-item {
+  background: rgba(255, 210, 140, 0.9);
+  margin: 10px 0;
+  padding: 12px 15px;
+  border-radius: 8px;
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transform: translateY(15px);
+  animation: fadeIn 0.8s forwards;
+  transition: transform 0.8s, opacity 0.8s, background 0.3s;
+}
+
+.task-item.fade-out {
+  animation: fadeOut 0.8s forwards;
+}
+
+.task-item:hover {
+  transform: translateY(-2px);
+}
+
+.task-text {
+  font-size: 1em;
+  color: #222;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.priority {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.8em;
+  font-weight: italic;
+  color: #ecea94;
+  text-align: center;
+}
+
+.priority.high {
+  background: #e74c3c;
+}
+
+.priority.medium {
+  background: #f39c12;
+}
+
+.priority.low {
+  background: #27ae60;
+}
+
+.task-item button {
+  background: #956c0c;
+  color: rgb(224, 198, 142);
+  border: none;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 1s;
+}
+
+.task-item button:hover {
+  background: #555;
+}
+
+.task-checkbox {
+  transform: scale(1.2);
+  cursor: pointer;
+}
+
+.completed-task {
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+#completion-message {
+  display: none;
+  text-align: center;
+  color: brown;
+  font-weight: bold;
+  margin-top: 15px;
+  font-size: 1.1em;
+}
+
+/* 📱 Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    width: 90%;
+    padding: 20px;
+  }
+
+  .welcome-content h1 {
+    font-size: 2em;
+  }
+
+  .welcome-content p {
+    font-size: 1em;
+  }
+
+  .task-item {
+    grid-template-columns: auto 1fr auto;
+    /* remove one button for small screens */
+    gap: 5px;
+    padding: 10px;
+  }
+
+  .task-text {
+    font-size: 0.95em;
+  }
+
+  .task-form input,
+  .task-form select,
+  .task-form button {
+    font-size: 0.95em;
+  }
+}
+
+@media (max-width: 480px) {
+  .welcome-content img {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 10px;
+  }
+
+  .welcome-content h1 {
+    font-size: 1.5em;
+  }
+
+  .welcome-content p {
+    font-size: 0.9em;
+  }
+
+  .task-form input,
+  .task-form select,
+  .task-form button {
+    padding: 8px;
+    font-size: 0.9em;
+  }
+
+  .time-inputs {
+    flex-direction: column;
+  }
+
+  .task-item {
+    grid-template-columns: auto 1fr;
+    gap: 5px;
+    font-size: 0.9em;
+    padding: 8px;
+  }
+
+  .container {
+    padding: 15px;
+  }
+}
+
+/* Fix input background color on autofill / recommendation selection */
+.task-form input,
+.task-form select {
+  background: #f8e1bb !important;
+  /* force background */
+  color: #222;
+  /* ensure text is visible */
+}
+
+/* Chrome autofill fix */
+input:-webkit-autofill {
+  background-color: #f8e1bb !important;
+  -webkit-box-shadow: 0 0 0px 1000px #f8e1bb inset;
+  -webkit-text-fill-color: #222 !important;
+}
